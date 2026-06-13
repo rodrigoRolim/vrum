@@ -1,0 +1,120 @@
+@baseUrl = http://localhost:8000
+@ownerId = 42
+@vehicleId = 1
+@coverageAreaId = 1
+@routeId = 1
+
+### Health / Docs
+GET {{baseUrl}}/docs
+
+### List owners
+GET {{baseUrl}}/owners
+
+### Create vehicle
+# Seed creates owners 42 and 77. Change plate if you run this request more than once.
+POST {{baseUrl}}/vehicles
+Content-Type: application/json
+
+{
+  "owner_id": {{ownerId}},
+  "name": "Carro de Apoio",
+  "plate": "DEF2G34",
+  "vehicle_type": "car",
+  "seat_count": 5
+}
+
+### List all vehicles
+GET {{baseUrl}}/vehicles
+
+### List vehicles by owner
+GET {{baseUrl}}/vehicles?owner_id={{ownerId}}
+
+### Get vehicle by id
+GET {{baseUrl}}/vehicles/{{vehicleId}}
+
+### Try duplicate plate
+POST {{baseUrl}}/vehicles
+Content-Type: application/json
+
+{
+  "owner_id": {{ownerId}},
+  "name": "Van Duplicada",
+  "plate": "ABC1D23",
+  "vehicle_type": "van",
+  "seat_count": 12
+}
+
+### Try invalid plate
+POST {{baseUrl}}/vehicles
+Content-Type: application/json
+
+{
+  "owner_id": {{ownerId}},
+  "name": "Placa Invalida",
+  "plate": "AB123CD",
+  "vehicle_type": "car",
+  "seat_count": 5
+}
+
+### Add coverage area
+POST {{baseUrl}}/vehicles/{{vehicleId}}/coverage-areas
+Content-Type: application/json
+
+{
+  "city": "Fortaleza",
+  "state": "CE"
+}
+
+### List coverage areas
+GET {{baseUrl}}/vehicles/{{vehicleId}}/coverage-areas
+
+### Try duplicate coverage area
+POST {{baseUrl}}/vehicles/{{vehicleId}}/coverage-areas
+Content-Type: application/json
+
+{
+  "city": "Fortaleza",
+  "state": "CE"
+}
+
+### Delete coverage area
+DELETE {{baseUrl}}/vehicles/{{vehicleId}}/coverage-areas/{{coverageAreaId}}
+
+### Add announced route
+POST {{baseUrl}}/vehicles/{{vehicleId}}/routes
+Content-Type: application/json
+
+{
+  "origin_city": "Fortaleza",
+  "origin_state": "CE",
+  "destination_city": "Natal",
+  "destination_state": "RN"
+}
+
+### List announced routes
+GET {{baseUrl}}/vehicles/{{vehicleId}}/routes
+
+### Try same origin and destination
+POST {{baseUrl}}/vehicles/{{vehicleId}}/routes
+Content-Type: application/json
+
+{
+  "origin_city": "Fortaleza",
+  "origin_state": "CE",
+  "destination_city": "Fortaleza",
+  "destination_state": "CE"
+}
+
+### Try duplicate announced route
+POST {{baseUrl}}/vehicles/{{vehicleId}}/routes
+Content-Type: application/json
+
+{
+  "origin_city": "Fortaleza",
+  "origin_state": "CE",
+  "destination_city": "Natal",
+  "destination_state": "RN"
+}
+
+### Delete announced route
+DELETE {{baseUrl}}/vehicles/{{vehicleId}}/routes/{{routeId}}

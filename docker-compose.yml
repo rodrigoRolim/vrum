@@ -1,0 +1,30 @@
+services:
+  api:
+    build: .
+    container_name: vrum-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - vrum-data:/app/data
+    environment:
+      DATABASE_URL: sqlite:////app/data/vrum.db
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8000/owners"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  hurl:
+    build: .
+    container_name: vrum-hurl
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - ./hurl:/app/hurl
+    environment:
+      BASE_URL: http://api:8000
+    command: ["hurl", "--test", "--variable", "baseUrl=http://api:8000", "/app/hurl/.hurl"]
+
+volumes:
+  vrum-data:
